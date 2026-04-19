@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Momath Mbodji — Hydrologue & Développeur de Projets</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ═══════════════════════════════════════════════
+       VARIABLES
+    ═══════════════════════════════════════════════ */
+    :root {
+      --ink:       #0b1f35;
+      --deep:      #0d3b6e;
+      --mid:       #1565a8;
+      --sky:       #3ea8d8;
+      --teal:      #00c9b1;
+      --foam:      #e8f6fb;
+      --sand:      #f7f1e8;
+      --white:     #ffffff;
+      --muted:     #5a7a96;
+      --border:    #dceaf4;
+      --r-card:    26px;
+      --r-tab:     14px;
+      --shadow-lg: 0 40px 100px rgba(11,31,53,0.25);
+      --trans:     all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ═══════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 40px;
+      font-family: 'Outfit', sans-serif;
+      background: #071828;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated water background */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 90%, rgba(0,201,177,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 60% at 85% 10%, rgba(21,101,168,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 40% at 50% 50%, rgba(13,59,110,0.4) 0%, transparent 70%);
+      animation: waveShift 10s ease-in-out infinite alternate;
+    }
+
+    /* Floating orbs */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(circle 300px at 10% 20%, rgba(62,168,216,0.07) 0%, transparent 70%),
+        radial-gradient(circle 200px at 90% 80%, rgba(0,201,177,0.08) 0%, transparent 70%);
+      animation: waveShift 14s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes waveShift {
+      from { transform: scale(1) translate(0,0); }
+      to   { transform: scale(1.08) translate(-10px, 10px); }
+    }
+
+    /* ═══════════════════════════════════════════════
+       CARD
+    ═══════════════════════════════════════════════ */
+    .card {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 440px;
+      background: var(--white);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: cardIn 0.9s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(50px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ═══════════════════════════════════════════════
+       HERO HEADER
+    ═══════════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      background: linear-gradient(155deg, var(--ink) 0%, var(--deep) 55%, var(--mid) 100%);
+      padding: 36px 28px 28px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Ripple decorations */
+    .hero__ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(0,201,177,0.2);
+      animation: ringPulse 4s ease-in-out infinite;
+    }
+    .hero__ring:nth-child(1) { width: 180px; height: 180px; top: -60px; right: -40px; animation-delay: 0s; }
+    .hero__ring:nth-child(2) { width: 120px; height: 120px; bottom: 0; left: -30px; animation-delay: 1.5s; }
+
+    @keyframes ringPulse {
+      0%,100% { transform: scale(1);   opacity: 0.4; }
+      50%      { transform: scale(1.15); opacity: 0.1; }
+    }
+
+    /* Avatar */
+    .avatar-ring {
+      position: relative;
+      width: 96px; height: 96px;
+      margin: 0 auto 16px;
+    }
+
+    .avatar-ring::before {
+      content: '';
+      position: absolute; inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(var(--teal), var(--sky), var(--mid), var(--teal));
+      animation: spinRing 5s linear infinite;
+    }
+
+    @keyframes spinRing { to { transform: rotate(360deg); } }
+
+.avatar {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      border: 3px solid var(--white);
+      background-image: url('photo.jpg');
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    /* Name & title */
+    .hero__name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      margin-bottom: 5px;
+    }
+
+    .hero__title {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--teal);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .hero__loc {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ═══════════════════════════════════════════════
+       NAVIGATION TABS
+    ═══════════════════════════════════════════════ */
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      background: var(--ink);
+      border-bottom: 2px solid rgba(255,255,255,0.05);
+      position: sticky; top: 0; z-index: 10;
+    }
+
+    .nav__btn {
+      position: relative;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 3px;
+      padding: 11px 4px;
+      background: none; border: none; cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: rgba(255,255,255,0.4);
+      transition: var(--trans);
+    }
+
+    .nav__btn svg { width: 18px; height: 18px; transition: var(--trans); }
+
+    .nav__btn.active {
+      color: var(--teal);
+    }
+
+    .nav__btn.active svg { transform: scale(1.15); }
+
+    /* Animated underline indicator */
+    .nav__btn::after {
+      content: '';
+      position: absolute; bottom: 0; left: 20%; right: 20%;
+      height: 2px;
+      background: var(--teal);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .nav__btn.active::after { transform: scaleX(1); }
+
+    .nav__btn:hover:not(.active) { color: rgba(255,255,255,0.7); }
+
+    /* ═══════════════════════════════════════════════
+       PANELS
+    ═══════════════════════════════════════════════ */
+    .panels { min-height: 340px; }
+
+    .panel {
+      display: none;
+      padding: 26px 26px 30px;
+      animation: panelIn 0.35s ease both;
+    }
+
+    .panel.active { display: block; }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section title */
+    .sec-title {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-title span {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px;
+      background: var(--foam);
+      border-radius: 8px;
+    }
+
+    .sec-title span svg { width: 16px; height: 16px; color: var(--mid); }
+
+    /* ═══════════════════════════════════════════════
+       PANEL: À PROPOS
+    ═══════════════════════════════════════════════ */
+    .about-text {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: #3d5a72;
+      margin-bottom: 18px;
+    }
+
+    .skills-grid {
+      display: flex; flex-wrap: wrap; gap: 7px;
+    }
+
+    .skill-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px;
+      border-radius: 50px;
+      font-size: 0.72rem; font-weight: 500;
+      background: var(--foam);
+      color: var(--deep);
+      border: 1px solid #cce0f0;
+    }
+
+    /* ═══════════════════════════════════════════════
+       PANEL: CV
+    ═══════════════════════════════════════════════ */
+    .timeline { position: relative; padding-left: 20px; }
+
+    .timeline::before {
+      content: '';
+      position: absolute; left: 7px; top: 6px; bottom: 6px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--teal), var(--mid), transparent);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute; left: -16px; top: 5px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 3px rgba(0,201,177,0.2);
+    }
+
+    .tl-year {
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 2px;
+    }
+
+    .tl-role {
+      font-size: 0.9rem; font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 1px;
+    }
+
+    .tl-place {
+      font-size: 0.78rem; color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .tl-desc {
+      font-size: 0.8rem; line-height: 1.6; color: #3d5a72;
+    }
+
+    .cv-section-label {
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted);
+      margin: 20px 0 12px;
+    }
+
+    .cv-download-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%;
+      margin-top: 22px;
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--deep), var(--mid));
+      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem; font-weight: 500;
+      border: none; cursor: pointer;
+      text-decoration: none;
+      transition: var(--trans);
+      box-shadow: 0 6px 20px rgba(13,59,110,0.25);
+    }
+
+    .cv-download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(13,59,110,0.35);
+    }
+
+    /* ═══════════════════════════════════════════════
+       PANEL: PROJETS
+    ═══════════════════════════════════════════════ */
+    .project-card {
+      background: var(--foam);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: var(--trans);
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(13,59,110,0.1);
+    }
+
+    .project-header {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .project-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .project-icon.blue  { background: linear-gradient(135deg,#cce7f7,#a8d4ef); }
+    .project-icon.teal  { background: linear-gradient(135deg,#c2f0ea,#96e5db); }
+    .project-icon.sand  { background: linear-gradient(135deg,#f5e9d0,#ecd8b0); }
+
+    .project-name {
+      font-size: 0.92rem; font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .project-type {
+      font-size: 0.7rem; color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .project-desc {
+      font-size: 0.8rem; line-height: 1.65;
+      color: #4a6a82;
+    }
+
+    .project-tags {
+      display: flex; flex-wrap: wrap; gap: 5px;
+      margin-top: 10px;
+    }
+
+    .ptag {
+      padding: 3px 9px; border-radius: 50px;
+      font-size: 0.68rem; font-weight: 500;
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* Status pill */
+    .status {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 50px;
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+
+    .status.active { background: #dcfaf5; color: #00897b; }
+    .status.dev    { background: #fff3cd; color: #856404; }
+
+    .status::before {
+      content: '';
+      width: 5px; height: 5px; border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* ═══════════════════════════════════════════════
+       PANEL: CONTACTS
+    ═══════════════════════════════════════════════ */
+    .contact-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 13px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--foam);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: var(--trans);
+    }
+
+    .contact-item:hover {
+      background: var(--white);
+      border-color: var(--sky);
+      transform: translateX(4px);
+      box-shadow: 0 4px 16px rgba(13,59,110,0.1);
+    }
+
+    .contact-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .ci-phone  { background: linear-gradient(135deg,#00c9b1,#00b5a0); }
+    .ci-email  { background: linear-gradient(135deg,var(--deep),var(--mid)); }
+    .ci-li     { background: #0a66c2; }
+
+    .contact-icon svg { width: 18px; height: 18px; fill: #fff; }
+
+    .contact-label { font-size: 0.7rem; color: var(--muted); margin-bottom: 1px; }
+    .contact-value { font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+
+    .contact-arrow {
+      margin-left: auto;
+      color: var(--border);
+      transition: var(--trans);
+    }
+
+    .contact-item:hover .contact-arrow { color: var(--sky); transform: translateX(3px); }
+
+    /* CTA buttons */
+    .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .cta-btn {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 6px;
+      padding: 14px 10px;
+      border-radius: 14px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem; font-weight: 500;
+      border: none; cursor: pointer;
+      text-decoration: none;
+      transition: var(--trans);
+    }
+
+    .cta-btn svg { width: 22px; height: 22px; }
+
+    .cta-btn:hover { transform: translateY(-3px); }
+
+    .cta-call  { background: linear-gradient(135deg,#00c9b1,#00a89a); color:#fff; box-shadow:0 6px 18px rgba(0,201,177,0.3); }
+    .cta-mail  { background: linear-gradient(135deg,var(--deep),var(--mid)); color:#fff; box-shadow:0 6px 18px rgba(13,59,110,0.3); }
+    .cta-li    { background: #0a66c2; color:#fff; box-shadow:0 6px 18px rgba(10,102,194,0.3); }
+    .cta-vcf   { background: var(--sand); color: var(--ink); border: 1px solid var(--border); }
+
+    /* QR */
+    .qr-box {
+      margin-top: 22px;
+      background: var(--sand);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .qr-label {
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: #9c8a78; margin-bottom: 12px;
+    }
+
+    #qrcode {
+      display: flex; justify-content: center; margin-bottom: 8px;
+    }
+
+    #qrcode canvas, #qrcode img {
+      border-radius: 10px;
+    }
+
+    .qr-hint { font-size: 0.72rem; color: #b8a898; }
+
+    /* ═══════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════ */
+    .card-footer {
+      padding: 12px 26px 16px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 0.72rem; color: var(--muted);
+    }
+
+    .footer-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--teal);
+    }
+
+    /* ═══════════════════════════════════════════════
+       TOAST
+    ═══════════════════════════════════════════════ */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink); color: #fff;
+      padding: 10px 20px; border-radius: 50px;
+      font-size: 0.82rem; opacity: 0;
+      pointer-events: none; z-index: 999;
+      transition: opacity 0.3s, transform 0.3s;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ═══════════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════════ */
+    @media (max-width: 460px) {
+      .hero__name { font-size: 1.65rem; }
+      .panel { padding: 20px 18px 26px; }
+      .nav__btn { font-size: 0.62rem; padding: 10px 3px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="hero__ring"></div>
+    <div class="hero__ring"></div>
+
+    <div class="avatar-ring">
+      <div class="avatar">
+        <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M26 6C26 6 12 22 12 33C12 40.7 18.3 47 26 47C33.7 47 40 40.7 40 33C40 22 26 6 26 6Z"
+                fill="url(#wg)" opacity="0.9"/>
+          <text x="26" y="36" text-anchor="middle"
+                font-family="Cormorant Garamond, serif"
+                font-size="14" font-weight="600" fill="white">MM</text>
+          <defs>
+            <linearGradient id="wg" x1="12" y1="6" x2="40" y2="47" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#1565a8"/>
+              <stop offset="1" stop-color="#00c9b1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <h1 class="hero__name">Momath Mbodji</h1>
+    <p class="hero__title">Hydrologie · Hydrogéologie · Hydr'eau Alert</p>
+    <span class="hero__loc">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+        <circle cx="12" cy="9" r="2.5"/>
+      </svg>
+      Sénégal, Afrique de l'Ouest
+    </span>
+  </div>
+
+  <!-- ── NAV TABS ── -->
+  <nav class="nav" role="tablist" aria-label="Sections du profil">
+
+    <!-- À propos -->
+    <button class="nav__btn active" onclick="showPanel('apropos',this)"
+            role="tab" aria-selected="true" aria-controls="panel-apropos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+      </svg>
+      À propos
+    </button>
+
+    <!-- CV -->
+    <button class="nav__btn" onclick="showPanel('cv',this)"
+            role="tab" aria-selected="false" aria-controls="panel-cv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="2" width="16" height="20" rx="2"/>
+        <path d="M8 7h8M8 11h8M8 15h5"/>
+      </svg>
+      Mon CV
+    </button>
+
+    <!-- Projets -->
+    <button class="nav__btn" onclick="showPanel('projets',this)"
+            role="tab" aria-selected="false" aria-controls="panel-projets">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      Projets
+    </button>
+
+    <!-- Contacts -->
+    <button class="nav__btn" onclick="showPanel('contacts',this)"
+            role="tab" aria-selected="false" aria-controls="panel-contacts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2A19.8 19.8 0 013.09 4.18 2 2 0 015.08 2h3a2 2 0 012 1.72c.13 1 .37 1.97.72 2.9a2 2 0 01-.45 2.11L9.09 9.91a16 16 0 006.99 7l1.18-1.18a2 2 0 012.11-.45c.93.35 1.9.59 2.9.72A2 2 0 0122 16.92z"/>
+      </svg>
+      Contacts
+    </button>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       PANELS
+  ══════════════════════════════════════ -->
+  <div class="panels">
+
+    <!-- ── À PROPOS ── -->
+    <div class="panel active" id="panel-apropos" role="tabpanel">
+      <div class="sec-title">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+        </span>
+        À propos de moi
+      </div>
+
+      <p class="about-text">
+        Étudiant passionné en <strong>Hydrologie et Hydrogéologie</strong>, je me consacre à la gestion
+        durable des ressources en eau en Afrique de l'Ouest. Mon parcours allie rigueur scientifique
+        et engagement de terrain pour répondre aux défis environnementaux actuels.
+      </p>
+      <p class="about-text">
+        Fondateur du projet <strong>Hydr'eau Alert</strong>, j'œuvre pour mettre la technologie
+        au service des communautés exposées aux risques liés à l'eau — inondations, sécheresses,
+        contamination — via des systèmes d'alerte précoce accessibles.
+      </p>
+
+      <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Compétences & domaines</p>
+      <div class="skills-grid">
+        <span class="skill-tag">🌊 Hydrologie de surface</span>
+        <span class="skill-tag">💧 Hydrogéologie</span>
+        <span class="skill-tag">🗺️ SIG / Cartographie</span>
+        <span class="skill-tag">📊 Analyse de données</span>
+        <span class="skill-tag">🌍 Environnement</span>
+        <span class="skill-tag">⚠️ Alerte précoce</span>
+        <span class="skill-tag">🔬 Qualité de l'eau</span>
+        <span class="skill-tag">📱 Tech for Good</span>
+      </div>
+    </div>
+
+    <!-- ── CV ── -->
+    <div class="panel" id="panel-cv" role="tabpanel">
+      <div class="sec-title">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+        </span>
+        Parcours & Formation
+      </div>
+
+      <p class="cv-section-label">🎓 Formation</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <p class="tl-year">2022 — En cours</p>
+          <p class="tl-role">Licence en Hydrologie / Hydrogéologie</p>
+          <p class="tl-place">Université — Sénégal</p>
+          <p class="tl-desc">Spécialisation en gestion des ressources en eau, modélisation hydrologique et hydrogéologie appliquée.</p>
+        </div>
+        <div class="tl-item">
+          <p class="tl-year">2021</p>
+          <p class="tl-role">Baccalauréat Scientifique</p>
+          <p class="tl-place">Sénégal</p>
+          <p class="tl-desc">Mention obtenue avec distinction dans les matières scientifiques.</p>
+        </div>
+      </div>
+
+      <p class="cv-section-label">💼 Expérience & Projets</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <p class="tl-year">2023 — Présent</p>
+          <p class="tl-role">Fondateur & Porteur de projet — Hydr'eau Alert</p>
+          <p class="tl-place">Sénégal</p>
+          <p class="tl-desc">Développement d'un système d'alerte précoce pour les risques liés à l'eau. Coordination technique, levée de fonds et partenariats.</p>
+        </div>
+        <div class="tl-item">
+          <p class="tl-year">2023</p>
+          <p class="tl-role">Stage terrain — Qualité de l'eau</p>
+          <p class="tl-place">Sénégal</p>
+          <p class="tl-desc">Collecte et analyse d'échantillons d'eau sur le terrain. Rédaction de rapports de qualité environnementale.</p>
+        </div>
+      </div>
+
+      <button class="cv-download-btn" onclick="downloadCV()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Télécharger mon CV complet (PDF)
+      </button>
+    </div>
+
+    <!-- ── PROJETS ── -->
+    <div class="panel" id="panel-projets" role="tabpanel">
+      <div class="sec-title">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </span>
+        Mes Projets
+      </div>
+
+      <!-- Projet 1 -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon teal">🌊</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <p class="project-name">Hydr'eau Alert</p>
+              <span class="status active">Actif</span>
+            </div>
+            <p class="project-type">Système d'alerte précoce — Eau & Environnement</p>
+          </div>
+        </div>
+        <p class="project-desc">
+          Plateforme de surveillance et d'alerte précoce pour les communautés exposées aux risques
+          hydriques : inondations, contamination et sécheresse. Combine IoT, données satellitaires
+          et SMS pour toucher les zones les plus vulnérables.
+        </p>
+        <div class="project-tags">
+          <span class="ptag">IoT</span>
+          <span class="ptag">Données hydro</span>
+          <span class="ptag">Alerte SMS</span>
+          <span class="ptag">Sénégal</span>
+        </div>
+      </div>
+
+      <!-- Projet 2 -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon blue">🗺️</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <p class="project-name">Cartographie des nappes phréatiques</p>
+              <span class="status dev">En développement</span>
+            </div>
+            <p class="project-type">Étude hydrogéologique — SIG</p>
+          </div>
+        </div>
+        <p class="project-desc">
+          Cartographie des ressources en eaux souterraines dans les zones rurales du Sénégal.
+          Utilisation de données géophysiques, SIG et modèles de recharge pour optimiser
+          l'implantation des forages.
+        </p>
+        <div class="project-tags">
+          <span class="ptag">SIG</span>
+          <span class="ptag">Hydrogéologie</span>
+          <span class="ptag">Zones rurales</span>
+        </div>
+      </div>
+
+      <!-- Projet 3 -->
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon sand">📊</div>
+          <div>
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <p class="project-name">Analyse qualité eau potable</p>
+              <span class="status dev">En cours</span>
+            </div>
+            <p class="project-type">Analyse physico-chimique & bactériologique</p>
+          </div>
+        </div>
+        <p class="project-desc">
+          Étude sur la qualité de l'eau potable dans des localités périurbaines : prélèvements terrain,
+          analyses en laboratoire et recommandations pour améliorer l'accès à une eau saine.
+        </p>
+        <div class="project-tags">
+          <span class="ptag">Qualité eau</span>
+          <span class="ptag">Terrain</span>
+          <span class="ptag">Labo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CONTACTS ── -->
+    <div class="panel" id="panel-contacts" role="tabpanel">
+      <div class="sec-title">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.8 19.8 0 013.09 4.18 2 2 0 015.08 2h3a2 2 0 012 1.72c.13 1 .37 1.97.72 2.9a2 2 0 01-.45 2.11L9.09 9.91a16 16 0 006.99 7l1.18-1.18a2 2 0 012.11-.45c.93.35 1.9.59 2.9.72A2 2 0 0122 16.92z"/></svg>
+        </span>
+        Me Contacter
+      </div>
+
+      <!-- Contact list -->
+      <div class="contact-list">
+
+        <a href="tel:+221782776497" class="contact-item">
+          <div class="contact-icon ci-phone">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.59.57 1 1 0 011 1v3.5a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1H7.5a1 1 0 011 1 11.47 11.47 0 00.57 3.59 1 1 0 01-.25 1.01l-2.2 2.19z"/></svg>
+          </div>
+          <div>
+            <p class="contact-label">Téléphone</p>
+            <p class="contact-value">+221 78 277 64 97</p>
+          </div>
+          <svg class="contact-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+
+        <a href="mailto:mbodjmomar413@gmail.com" class="contact-item">
+          <div class="contact-icon ci-email">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <p class="contact-label">Email</p>
+            <p class="contact-value">mbodjmomar413@gmail.com</p>
+          </div>
+          <svg class="contact-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+
+        <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer" class="contact-item">
+          <div class="contact-icon ci-li">
+            <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.41v1.56h.05a3.74 3.74 0 013.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.44c.98 0 1.79-.77 1.79-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          </div>
+          <div>
+            <p class="contact-label">LinkedIn</p>
+            <p class="contact-value">Momath Mbodji</p>
+          </div>
+          <svg class="contact-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+
+      <!-- CTA buttons 2x2 -->
+      <div class="cta-grid">
+
+        <a href="tel:+221782776497" class="cta-btn cta-call">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.59.57 1 1 0 011 1v3.5a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1H7.5a1 1 0 011 1 11.47 11.47 0 00.57 3.59 1 1 0 01-.25 1.01l-2.2 2.19z"/></svg>
+          Appeler
+        </a>
+
+        <a href="mailto:mbodjmomar413@gmail.com" class="cta-btn cta-mail">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          Email
+        </a>
+
+        <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer" class="cta-btn cta-li">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.41v1.56h.05a3.74 3.74 0 013.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.44c.98 0 1.79-.77 1.79-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+
+        <button class="cta-btn cta-vcf" onclick="downloadVCard()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Enregistrer
+        </button>
+      </div>
+
+      <!-- QR Code -->
+      <div class="qr-box">
+        <p class="qr-label">📲 Scanner pour me contacter</p>
+        <div id="qrcode"></div>
+        <p class="qr-hint">Compatible avec tout appareil photo</p>
+      </div>
+    </div>
+
+  </div><!-- /.panels -->
+
+  <!-- ── FOOTER ── -->
+  <div class="card-footer">
+    <div class="footer-dot"></div>
+    Hydr'eau Alert — Sénégal 2025
+    <div class="footer-dot"></div>
+  </div>
+
+</div><!-- /.card -->
+
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<!-- QR Code lib -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+  /* ── Tab navigation ─────────────────────────────── */
+  function showPanel(id, btn) {
+    // Hide all panels
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav__btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected','false');
+    });
+    // Show target
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected','true');
+  }
+
+  /* ── QR Code ─────────────────────────────────────── */
+  new QRCode(document.getElementById("qrcode"), {
+    text: "https://www.linkedin.com/in/momath-mbodji",
+    width: 120, height: 120,
+    colorDark: "#0b1f35",
+    colorLight: "#f7f1e8",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  /* ── vCard download ──────────────────────────────── */
+  function downloadVCard() {
+    const vcard = [
+      "BEGIN:VCARD","VERSION:3.0",
+      "FN:Momath Mbodji","N:Mbodji;Momath;;;",
+      "TITLE:Étudiant en Hydrologie / Hydrogéologie & Développeur de Projets",
+      "ORG:Hydr'eau Alert",
+      "TEL;TYPE=CELL:+221782776497",
+      "EMAIL:mbodjmomar413@gmail.com",
+      "URL:https://www.linkedin.com/in/momath-mbodji",
+      "ADR;TYPE=HOME:;;Sénégal;Afrique de l'Ouest;;;",
+      "NOTE:Fondateur de Hydr'eau Alert — Surveillance & Alerte Précoce Eau",
+      "END:VCARD"
+    ].join("\r\n");
+
+    const blob = new Blob([vcard], {type:"text/vcard;charset=utf-8"});
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement("a");
+    a.href = url; a.download = "Momath_Mbodji.vcf";
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+    showToast("✅ Contact enregistré !");
+  }
+
+  /* ── CV placeholder download ─────────────────────── */
+  function downloadCV() {
+    showToast("📄 CV en cours de préparation...");
+    // Replace this with a real PDF link:
+    // window.open('https://yoursite.com/cv-momath-mbodji.pdf', '_blank');
+  }
+
+  /* ── Toast ───────────────────────────────────────── */
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 3000);
+  }
+</script>
+</body>
+</html>
